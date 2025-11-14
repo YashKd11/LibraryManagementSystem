@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#6b7280',
+                        success: '#10b981',
+                        warning: '#f59e0b',
+                        danger: '#ef4444'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .sidebar {
+            transition: transform 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar.active {
+                transform: translateX(0);
+            }
+        }
+
+        .fine-amount {
+            color: #ef4444;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+    <!-- Main Container -->
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <div id="sidebar"
+            class="sidebar fixed md:static w-64 bg-white shadow-lg h-full overflow-y-auto transform -translate-x-full md:translate-x-0">
+            <div class="p-4 border-b">
+                <h1 class="text-2xl font-bold text-primary">Library System</h1>
+            </div>
+            <nav class="mt-4">
+                <div id="menu-sections" class="hidden">
+                    <div class="px-4 py-2 font-semibold text-gray-500">MAIN MENU</div>
+                    <button onclick="showPage('transactions')"
+                        class="w-full text-left px-4 py-2 hover:bg-gray-100">Transactions</button>
+                    <button onclick="showPage('reports')"
+                        class="w-full text-left px-4 py-2 hover:bg-gray-100">Reports</button>
+                    <button onclick="showPage('maintenance')" id="maintenanceBtn"
+                        class="w-full text-left px-4 py-2 hover:bg-gray-100">Maintenance</button>
+                    <div class="px-4 py-2">
+                        <button onclick="logout()"
+                            class="w-full text-left px-4 py-2 text-danger hover:bg-red-50">Logout</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 md:ml-0 ml-0 transition-all">
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden p-4 bg-white shadow">
+                <button onclick="toggleSidebar()" class="text-gray-600">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Sign Up Page -->
+            <div id="signUpPage" class="fade-in">
+                <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
+                    <div class="bg-white p-8 rounded-xl shadow-xl w-full max-w-md">
+                        <div class="text-center mb-8">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-2">Create Account</h2>
+                            <p class="text-gray-600">Sign up for library membership</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">First Name *</label>
+                                    <input type="text" id="signupFirstName"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="Enter first name">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Last Name *</label>
+                                    <input type="text" id="signupLastName"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="Enter last name">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 mb-2">Email *</label>
+                                <input type="email" id="signupEmail"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                    placeholder="Enter email address">
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 mb-2">Contact Number *</label>
+                                <input type="tel" id="signupContact"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                    placeholder="Enter contact number">
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 mb-2">Address *</label>
+                                <textarea id="signupAddress"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                    placeholder="Enter full address" rows="3"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 mb-2">Aadhar Card No. *</label>
+                                <input type="text" id="signupAadhar"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                    placeholder="Enter 12-digit Aadhar number">
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Password *</label>
+                                    <input type="password" id="signupPassword"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="Enter password">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Confirm Password *</label>
+                                    <input type="password" id="signupConfirmPassword"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="Confirm password">
+                                </div>
+                            </div>
+
+                            <div class="flex items-center">
+                                <input type="checkbox" id="signupTerms" class="mr-2">
+                                <label for="signupTerms" class="text-gray-700">I agree to the <a href="#"
+                                        class="text-primary hover:underline">Terms and Conditions</a></label>
+                            </div>
+
+                            <button onclick="signUp()"
+                                class="w-full bg-primary text-white py-2 rounded-lg hover:bg-blue-700 transition duration-200">
+                                Create Account
+                            </button>
+
+                            <div class="text-center">
+                                <p class="text-gray-600">Already have an account? <a href="#" onclick="showLoginPage()"
+                                        class="text-primary hover:underline">Sign In</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Page -->
+            <div id="loginPage" class="fade-in hidden">
+                <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
+                    <div class="bg-white p-8 rounded-xl shadow-xl w-full max-w-md">
+                        <div class="text-center mb-8">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-2">Library Login</h2>
+                            <p class="text-gray-600">Sign in to your account</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Email</label>
+                                <input type="email" id="loginEmail"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                    placeholder="Enter email address">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Password</label>
+                                <input type="password" id="loginPassword"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                    placeholder="Enter password">
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center">
+                                    <input type="radio" id="userRole" name="role" value="user" class="mr-2" checked>
+                                    <label for="userRole" class="text-gray-700">User</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="radio" id="adminRole" name="role" value="admin" class="mr-2">
+                                    <label for="adminRole" class="text-gray-700">Admin</label>
+                                </div>
+                            </div>
+                            <button onclick="login()"
+                                class="w-full bg-primary text-white py-2 rounded-lg hover:bg-blue-700 transition duration-200">
+                                Sign In
+                            </button>
+
+                            <div class="text-center">
+                                <p class="text-gray-600">Don't have an account? <a href="#" onclick="showSignUpPage()"
+                                        class="text-primary hover:underline">Sign Up</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fine Payment Page -->
+            <div id="finePaymentPage" class="hidden fade-in">
+                <div
+                    class="min-h-screen flex items-center justify-center bg-gradient-to-br from-yellow-50 to-orange-100">
+                    <div class="bg-white p-8 rounded-xl shadow-xl w-full max-w-md">
+                        <div class="text-center mb-8">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-2">Fine Payment</h2>
+                            <p class="text-gray-600">Pay your library fines</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="bg-red-50 p-4 rounded-lg">
+                                <p class="text-red-800 font-semibold">Fine Amount: <span id="fineAmountDisplay"
+                                        class="fine-amount">₹0.00</span></p>
+                                <p class="text-red-600 text-sm">Please pay your fine to continue using library services
+                                </p>
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 mb-2">Transaction ID</label>
+                                <input type="text" id="fineTransactionId"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                    placeholder="Enter transaction ID">
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 mb-2">Payment Method</label>
+                                <select id="paymentMethod"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <option value="cash">Cash</option>
+                                    <option value="card">Credit/Debit Card</option>
+                                    <option value="upi">UPI</option>
+                                    <option value="netbanking">Net Banking</option>
+                                </select>
+                            </div>
+
+                            <button onclick="payFine()"
+                                class="w-full bg-success text-white py-2 rounded-lg hover:bg-green-700 transition duration-200">
+                                Pay Fine Now
+                            </button>
+
+                            <button onclick="showPage('transactions')"
+                                class="w-full bg-gray-500 text-white py-2 rounded-lg hover:bg-gray-600 transition duration-200">
+                                Back to Transactions
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div id="dashboardContent" class="hidden p-6">
+                <!-- Header -->
+                <div class="bg-white rounded-lg shadow mb-6 p-4 flex justify-between items-center">
+                    <div>
+                        <h1 id="dashboardTitle" class="text-2xl font-bold text-gray-800">Dashboard</h1>
+                        <p id="dashboardSubTitle" class="text-gray-600">Welcome to your library dashboard</p>
+                    </div>
+                    <div class="text-right">
+                        <p id="userGreeting" class="font-medium"></p>
+                        <button onclick="logout()" class="text-danger hover:underline">
+                            <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="bg-white rounded-lg shadow mb-6 p-4">
+                    <div class="flex">
+                        <input type="text" id="searchBar"
+                            class="flex-1 px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                            placeholder="Search books, members, transactions...">
+                        <button onclick="performSearch()"
+                            class="bg-primary text-white px-6 py-2 rounded-r-lg hover:bg-blue-700 transition duration-200">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pages Content -->
+                <div id="transactionsPage" class="hidden fade-in">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-xl font-bold mb-4 text-gray-800">Transactions</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            <div class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <h3 class="font-semibold mb-2">Check Book Availability</h3>
+                                <input type="text" id="bookSearch" class="w-full px-3 py-2 border rounded mb-2"
+                                    placeholder="Enter book title or ID">
+                                <button onclick="checkBookAvailability()"
+                                    class="bg-primary text-white px-4 py-2 rounded hover:bg-blue-700">Check</button>
+                            </div>
+                            <div class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <h3 class="font-semibold mb-2">Issue a Book</h3>
+                                <div class="space-y-2">
+                                    <input type="text" id="issueBookId" class="w-full px-3 py-2 border rounded"
+                                        placeholder="Book ID">
+                                    <input type="text" id="issueMemberId" class="w-full px-3 py-2 border rounded"
+                                        placeholder="Member ID">
+                                    <button onclick="issueBook()"
+                                        class="bg-success text-white px-4 py-2 rounded hover:bg-green-700">Issue</button>
+                                </div>
+                            </div>
+                            <div class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <h3 class="font-semibold mb-2">Return a Book</h3>
+                                <div class="space-y-2">
+                                    <input type="text" id="returnBookId" class="w-full px-3 py-2 border rounded"
+                                        placeholder="Book ID">
+                                    <input type="text" id="returnMemberId" class="w-full px-3 py-2 border rounded"
+                                        placeholder="Member ID">
+                                    <button onclick="returnBook()"
+                                        class="bg-warning text-white px-4 py-2 rounded hover:bg-yellow-700">Return</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fine Payment Section -->
+                        <div class="border-t pt-4">
+                            <h3 class="font-semibold mb-2">Fine Payment</h3>
+                            <p class="text-gray-600 mb-3">If you have any outstanding fines, you can pay them here.</p>
+                            <div class="flex space-x-2">
+                                <input type="text" id="finePaymentTransactionId" class="px-3 py-2 border rounded flex-1"
+                                    placeholder="Transaction ID">
+                                <button onclick="showFinePaymentPage()"
+                                    class="bg-danger text-white px-4 py-2 rounded hover:bg-red-700">Pay Fine</button>
+                            </div>
+                        </div>
+
+                        <div id="reportsPage" class="hidden fade-in">
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h2 class="text-xl font-bold mb-4 text-gray-800">Reports</h2>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+                                        <h3 class="font-semibold mb-2">Active Issues</h3>
+                                        <div id="activeIssues" class="text-gray-600">Loading active issues...</div>
+                                    </div>
+                                    <div class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+                                        <h3 class="font-semibold mb-2">Master Set of Memberships</h3>
+                                        <div id="memberships" class="text-gray-600">Loading memberships...</div>
+                                    </div>
+                                    <div class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+                                        <h3 class="font-semibold mb-2">Master Set of Books</h3>
+                                        <div id="books" class="text-gray-600">Loading books...</div>
+                                    </div>
+                                    <div class="border rounded-lg p-4 hover:shadow-md transition-shadow">
+                                        <h3 class="font-semibold mb-2">Master Set of Movies</h3>
+                                        <div id="movies" class="text-gray-600">Loading movies...</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="userManagementSection" class="hidden border-t pt-4 mt-4">
+                                <h3 class="font-semibold mb-2">User Management</h3>
+                                <div class="space-y-2">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="flex items-center">
+                                            <input type="radio" id="existingUser" name="userType" value="existing"
+                                                checked>
+                                            <label for="existingUser" class="ml-2">Existing User</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="radio" id="newUser" name="userType" value="new">
+                                            <label for="newUser" class="ml-2">New User</label>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="userName" class="w-full px-3 py-2 border rounded"
+                                        placeholder="User Name">
+                                    <div class="flex space-x-4">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="userStatus">
+                                            <label for="userStatus" class="ml-2">Active</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="userAdmin">
+                                            <label for="userAdmin" class="ml-2">Admin</label>
+                                        </div>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <button onclick="submitUserManagement()"
+                                            class="bg-primary text-white px-4 py-2 rounded hover:bg-blue-700">Submit</button>
+                                        <button onclick="cancelUserManagement()"
+                                            class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="maintenancePage" class="hidden fade-in">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-xl font-bold mb-4 text-gray-800">Maintenance</h2>
+                        <div class="space-y-6">
+                            <!-- Add/Update Membership -->
+                            <div class="border rounded-lg p-4">
+                                <h3 class="font-semibold mb-3">Add/Update Membership</h3>
+                                <div id="addMembershipForm" class="space-y-3">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <input type="text" id="firstName" placeholder="First Name"
+                                            class="px-3 py-2 border rounded">
+                                        <input type="text" id="lastName" placeholder="Last Name"
+                                            class="px-3 py-2 border rounded">
+                                        <input type="text" id="contactNumber" placeholder="Contact Number"
+                                            class="px-3 py-2 border rounded">
+                                        <input type="text" id="address" placeholder="Address"
+                                            class="px-3 py-2 border rounded">
+                                        <input type="text" id="aadharCard" placeholder="Aadhar Card No."
+                                            class="px-3 py-2 border rounded">
+                                        <input type="date" id="startDate" class="px-3 py-2 border rounded">
+                                    </div>
+                                    <div class="space-y-2">
+                                        <p class="font-medium">Membership Duration:</p>
+                                        <div class="flex space-x-4">
+                                            <div class="flex items-center">
+                                                <input type="radio" id="sixMonths" name="membershipDuration" value="6">
+                                                <label for="sixMonths" class="ml-2">Six Months</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input type="radio" id="oneYear" name="membershipDuration" value="12"
+                                                    checked>
+                                                <label for="oneYear" class="ml-2">One Year</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input type="radio" id="twoYears" name="membershipDuration" value="24">
+                                                <label for="twoYears" class="ml-2">Two Years</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <button onclick="submitAddMembership()"
+                                            class="bg-primary text-white px-4 py-2 rounded hover:bg-blue-700">Submit</button>
+                                        <button onclick="cancelMembership()"
+                                            class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Cancel</button>
+                                    </div>
+                                </div>
+
+                                <div id="updateMembershipForm" class="hidden space-y-3 mt-4">
+                                    <input type="text" id="membershipNumber" placeholder="Membership Number"
+                                        class="px-3 py-2 border rounded w-full">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <input type="date" id="updateStartDate" class="px-3 py-2 border rounded">
+                                        <input type="date" id="updateEndDate" class="px-3 py-2 border rounded">
+                                    </div>
+                                    <div class="space-y-2">
+                                        <p class="font-medium">Membership Extension:</p>
+                                        <div class="flex space-x-4">
+                                            <div class="flex items-center">
+                                                <input type="radio" id="extSixMonths" name="membershipExt" value="6">
+                                                <label for="extSixMonths" class="ml-2">Six Months</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input type="radio" id="extOneYear" name="membershipExt" value="12"
+                                                    checked>
+                                                <label for="extOneYear" class="ml-2">One Year</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input type="radio" id="extTwoYears" name="membershipExt" value="24">
+                                                <label for="extTwoYears" class="ml-2">Two Years</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <p class="font-medium">Membership Action:</p>
+                                        <div class="flex space-x-4">
+                                            <div class="flex items-center">
+                                                <input type="radio" id="removeMembership" name="membershipAction"
+                                                    value="remove">
+                                                <label for="removeMembership" class="ml-2">Remove</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input type="radio" id="keepMembership" name="membershipAction"
+                                                    value="keep" checked>
+                                                <label for="keepMembership" class="ml-2">Keep</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <button onclick="submitUpdateMembership()"
+                                            class="bg-primary text-white px-4 py-2 rounded hover:bg-blue-700">Update</button>
+                                        <button onclick="cancelUpdateMembership()"
+                                            class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Add/Update Books/Movies -->
+                            <div class="border rounded-lg p-4">
+                                <h3 class="font-semibold mb-3">Add/Update Books or Movies</h3>
+                                <div id="addBookMovieForm" class="space-y-3">
+                                    <div class="flex space-x-4 mb-3">
+                                        <div class="flex items-center">
+                                            <input type="radio" id="bookType" name="mediaType" value="book" checked>
+                                            <label for="bookType" class="ml-2">Book</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="radio" id="movieType" name="mediaType" value="movie">
+                                            <label for="movieType" class="ml-2">Movie</label>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="mediaName" placeholder="Name"
+                                        class="px-3 py-2 border rounded w-full">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <input type="date" id="procurementDate" class="px-3 py-2 border rounded">
+                                        <input type="number" id="quantity" placeholder="Quantity" value="1"
+                                            class="px-3 py-2 border rounded">
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <button onclick="submitAddMedia()"
+                                            class="bg-primary text-white px-4 py-2 rounded hover:bg-blue-700">Add</button>
+                                        <button onclick="cancelAddMedia()"
+                                            class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border rounded-lg p-4">
+                                <h1 class=" ">Updatation Form</h1>
+                                <div class="flex space-x-4 mb-3">
+                                    <div class="flex items-center">
+                                        <input type="radio" id="updateBookType" name="updateMediaType" value="book"
+                                            checked>
+                                        <label for="updateBookType" class="ml-2">Book</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="radio" id="updateMovieType" name="updateMediaType" value="movie">
+                                        <label for="updateMovieType" class="ml-2">Movie</label>
+                                    </div>
+                                </div>
+                                <input type="text" id="updateMediaName" placeholder="Name"
+                                    class="px-3 py-2 border rounded w-full">
+                                <input type="text" id="serialNumber" placeholder="Serial No."
+                                    class="px-3 py-2 border rounded w-full" readonly>
+                                <select id="status" class="px-3 py-2 border rounded w-full">
+                                    <option value="available">Available</option>
+                                    <option value="unavailable">Unavailable</option>
+                                    <option value="removed">Removed</option>
+                                    <option value="repair">On Repair</option>
+                                    <option value="replace">To Replace</option>
+                                </select>
+                                <input type="date" id="updateDate" class="px-3 py-2 border rounded w-full">
+                                <div class="flex space-x-2">
+                                    <button onclick="submitUpdateMedia()"
+                                        class="bg-primary text-white px-4 py-2 rounded hover:bg-blue-700">Update</button>
+                                    <button onclick="cancelUpdateMedia()"
+                                        class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Messages -->
+    <div id="toast" class="hidden fixed bottom-4 right-4 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg z-50">
+    </div>
+
+    <script>
+        let currentUser = null;
+        let isAdmin = false;
+        let currentFineAmount = 0;
+
+        // Toggle sidebar on mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        // Show toast messages
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `fixed bottom-4 right-4 px-4 py-2 rounded-lg shadow-lg z-50 transition-opacity duration-300 ${type === 'success' ? 'bg-success' :
+                type === 'error' ? 'bg-danger' : 'bg-gray-800'
+                } text-white`;
+            toast.classList.remove('hidden');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Show sign up page
+        function showSignUpPage() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('signUpPage').classList.remove('hidden');
+        }
+
+        // Show login page
+        function showLoginPage() {
+            document.getElementById('signUpPage').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+        }
+
+        // Show fine payment page
+        function showFinePaymentPage() {
+            const transactionId = document.getElementById('finePaymentTransactionId').value;
+            if (!transactionId) {
+                showToast('Please enter a transaction ID', 'error');
+                return;
+            }
+
+            document.getElementById('fineTransactionId').value = transactionId;
+            document.getElementById('fineAmountDisplay').textContent = `₹${currentFineAmount.toFixed(2)}`;
+            document.getElementById('dashboardContent').classList.add('hidden');
+            document.getElementById('finePaymentPage').classList.remove('hidden');
+        }
+
+        // Sign up function - makes API call to backend
+        async function signUp() {
+            const firstName = document.getElementById('signupFirstName').value.trim();
+            const lastName = document.getElementById('signupLastName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const contact = document.getElementById('signupContact').value.trim();
+            const address = document.getElementById('signupAddress').value.trim();
+            const aadhar = document.getElementById('signupAadhar').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            const terms = document.getElementById('signupTerms').checked;
+
+            // Frontend validation (for better UX)
+            if (!firstName || !lastName) {
+                showToast('Please enter both first and last name', 'error');
+                return;
+            }
+
+            if (!email) {
+                showToast('Please enter email address', 'error');
+                return;
+            }
+
+            if (!contact) {
+                showToast('Please enter contact number', 'error');
+                return;
+            }
+
+            if (!address) {
+                showToast('Please enter address', 'error');
+                return;
+            }
+
+            if (!aadhar) {
+                showToast('Please enter Aadhar card number', 'error');
+                return;
+            }
+
+            if (!password) {
+                showToast('Please enter password', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters long', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+
+            if (!terms) {
+                showToast('Please agree to terms and conditions', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        firstName: firstName,
+                        lastName: lastName,
+                        email: email,
+                        contact: contact,
+                        address: address,
+                        aadhar: aadhar,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showToast('Account created successfully! You can now login.', 'success');
+                    clearSignUpForm();
+                    setTimeout(() => {
+                        showLoginPage();
+                    }, 2000);
+                } else {
+                    showToast(data.error || 'Registration failed', 'error');
+                }
+            } catch (error) {
+                showToast('Network error. Please try again.', 'error');
+            }
+        }
+
+        // Login function - makes API call to backend
+        async function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const role = document.querySelector('input[name="role"]:checked').value;
+
+            if (!email || !password) {
+                showToast('Please enter both email and password', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password,
+                        role: role
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    currentUser = data.user;
+                    isAdmin = data.user.role === 'admin';
+                    document.getElementById('loginPage').classList.add('hidden');
+                    document.getElementById('dashboardContent').classList.remove('hidden');
+                    document.getElementById('menu-sections').classList.remove('hidden');
+
+                    if (isAdmin) {
+                        document.getElementById('maintenanceBtn').classList.remove('hidden');
+                        document.getElementById('dashboardTitle').textContent = 'Admin Dashboard';
+                        document.getElementById('dashboardSubTitle').textContent = 'Manage library operations';
+                    } else {
+                        document.getElementById('maintenanceBtn').classList.add('hidden');
+                        document.getElementById('dashboardTitle').textContent = 'User Dashboard';
+                        document.getElementById('dashboardSubTitle').textContent = 'Access library services';
+                    }
+
+                    document.getElementById('userGreeting').textContent =
+                        isAdmin ? `Hello, ${currentUser.firstName} ${currentUser.lastName} (Admin)`
+                            : `Hello, ${currentUser.firstName} ${currentUser.lastName}`;
+
+                    showPage('transactions');
+                    showToast('Welcome to the Library!');
+                } else {
+                    showToast(data.error || 'Login failed', 'error');
+                }
+            } catch (error) {
+                showToast('Network error. Please try again.', 'error');
+            }
+        }
+
+        // Logout function - makes API call to backend
+        async function logout() {
+            try {
+                await fetch('/api/logout', {
+                    method: 'POST'
+                });
+
+                currentUser = null;
+                isAdmin = false;
+                document.getElementById('loginPage').classList.remove('hidden');
+                document.getElementById('dashboardContent').classList.add('hidden');
+                document.getElementById('finePaymentPage').classList.add('hidden');
+                document.getElementById('menu-sections').classList.add('hidden');
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+                showToast('You have been logged out');
+            } catch (error) {
+                // Even if logout API fails, clear frontend state
+                currentUser = null;
+                isAdmin = false;
+                document.getElementById('loginPage').classList.remove('hidden');
+                document.getElementById('dashboardContent').classList.add('hidden');
+                document.getElementById('finePaymentPage').classList.add('hidden');
+                document.getElementById('menu-sections').classList.add('hidden');
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+                showToast('You have been logged out');
+            }
+        }
+
+        // Show specific page
+        function showPage(page) {
+            document.getElementById('transactionsPage').classList.add('hidden');
+            document.getElementById('reportsPage').classList.add('hidden');
+            document.getElementById('maintenancePage').classList.add('hidden');
+            document.getElementById('finePaymentPage').classList.add('hidden');
+            document.getElementById('dashboardContent').classList.remove('hidden');
+
+            if (page === 'transactions') {
+                document.getElementById('transactionsPage').classList.remove('hidden');
+                if (isAdmin) {
+                    document.getElementById('userManagementSection').classList.remove('hidden');
+                } else {
+                    document.getElementById('userManagementSection').classList.add('hidden');
+                }
+                loadReportsData();
+            } else if (page === 'reports') {
+                document.getElementById('reportsPage').classList.remove('hidden');
+                loadReportsData();
+            } else if (page === 'maintenance') {
+                if (isAdmin) {
+                    document.getElementById('maintenancePage').classList.remove('hidden');
+                } else {
+                    showToast('Access denied. Maintenance is for administrators only.', 'error');
+                    showPage('transactions');
+                }
+            }
+        }
+
+        function submitAddMedia() {
+            const mediaType = document.querySelector('input[name="mediaType"]:checked').value;
+            const name = document.getElementById("mediaName").value.trim();
+            const procurementDate = document.getElementById("procurementDate").value;
+            const quantity = document.getElementById("quantity").value;
+
+            const payload = {
+                name: name,
+                mediaType: mediaType,
+                procurementDate: procurementDate,
+                quantity: quantity
+            };
+
+            console.log("Submitting new media:", payload);
+
+            fetch("/api/maintenance/add-media", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            })
+                .then(res => res.json())
+                .then(data => {
+                    console.log("Response:", data);
+                    if (data.message) {
+                        alert(data.message);   // success
+                    } else if (data.error) {
+                        alert("Error: " + data.error);  // server error
+                    }
+                })
+                .catch(err => {
+                    console.error("Error adding media:", err);
+                    alert("Network or server error");
+                });
+        }
+
+
+
+        // RESET THE FORM
+        function cancelAddMedia() {
+            document.getElementById("mediaName").value = "";
+            document.getElementById("procurementDate").value = "";
+            document.getElementById("quantity").value = 1;
+
+            // Optionally hide the form if you toggle it
+            // document.getElementById("addBookMovieForm").style.display = "none";
+        }
+
+        // Load reports data from backend
+        async function loadReportsData() {
+            try {
+                // Load active issues
+                const issuesResponse = await fetch('/api/reports/active-issues');
+                if (issuesResponse.ok) {
+                    const issuesData = await issuesResponse.json();
+                    document.getElementById('activeIssues').innerHTML = issuesData.activeIssues.map(issue =>
+                        `<div><span class="font-medium">Book:</span> ${issue.bookTitle} - <span class="font-medium">Member:</span> ${issue.userName} - <span class="font-medium">Due:</span> ${issue.dueDate} ${issue.daysOverdue > 0 ? `<span class="fine-amount">(Overdue: ${issue.daysOverdue} days)</span>` : ''}</div>`
+                    ).join('');
+                }
+
+                // Load memberships
+                const membershipsResponse = await fetch('/api/reports/memberships');
+                if (membershipsResponse.ok) {
+                    const membershipsData = await membershipsResponse.json();
+                    document.getElementById('memberships').innerHTML = membershipsData.memberships.map(member =>
+                        `<div>${member.id} - ${member.firstName} ${member.lastName} - ${member.membershipStatus}</div>`
+                    ).join('');
+                }
+
+                // Load books
+                const booksResponse = await fetch('/api/reports/books');
+                if (booksResponse.ok) {
+                    const booksData = await booksResponse.json();
+                    document.getElementById('books').innerHTML = booksData.books.map(book =>
+                        `<div>${book.id} - ${book.title} - Available: ${book.status === 'available' ? book.quantity : 0}</div>`
+                    ).join('');
+                }
+
+                // Load movies
+                const moviesResponse = await fetch('/api/reports/movies');
+                if (moviesResponse.ok) {
+                    const moviesData = await moviesResponse.json();
+                    document.getElementById('movies').innerHTML = moviesData.movies.map(movie =>
+                        `<div>${movie.id} - ${movie.title} - Available: ${movie.status === 'available' ? movie.quantity : 0}</div>`
+                    ).join('');
+                }
+            } catch (error) {
+                showToast('Failed to load reports data', 'error');
+            }
+        }
+
+        // Search functionality
+        async function performSearch() {
+            const query = document.getElementById('searchBar').value;
+            if (!query.trim()) {
+                showToast('Please enter a search term', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/transactions/check-availability', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ query: query })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    showToast(`Found ${data.books.length} matching items`);
+                } else {
+                    showToast('Search failed', 'error');
+                }
+            } catch (error) {
+                showToast('Network error during search', 'error');
+            }
+        }
+
+        // Fine payment
+        async function payFine() {
+            const transactionId = document.getElementById('fineTransactionId').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+
+            if (!transactionId) {
+                showToast('Please enter transaction ID', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/transactions/pay-fine', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        transactionId: transactionId,
+                        paymentMethod: paymentMethod
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showToast(`Fine paid successfully via ${paymentMethod}!`, 'success');
+                    setTimeout(() => {
+                        showPage('transactions');
+                    }, 2000);
+                } else {
+                    showToast(data.error || 'Payment failed', 'error');
+                }
+            } catch (error) {
+                showToast('Network error during payment', 'error');
+            }
+        }
+
+        // Transactions functions
+        async function checkBookAvailability() {
+            const bookQuery = document.getElementById('bookSearch').value;
+            if (!bookQuery.trim()) {
+                showToast('Please enter a book title or ID', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/transactions/check-availability', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ query: bookQuery })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.books.length > 0) {
+                        const available = data.books.some(book => book.available);
+                        showToast(`Book availability check complete. ${available ? 'Available for issue' : 'Not available'}`, 'success');
+                    } else {
+                        showToast('Book not found', 'error');
+                    }
+                } else {
+                    showToast('Availability check failed', 'error');
+                }
+            } catch (error) {
+                showToast('Network error during availability check', 'error');
+            }
+        }
+
+        async function issueBook() {
+            const bookId = document.getElementById('issueBookId').value;
+            const memberId = document.getElementById('issueMemberId').value;
+
+            if (!bookId.trim() || !memberId.trim()) {
+                showToast('Please enter both book ID and member ID', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/transactions/issue', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        bookId: bookId,
+                        memberId: memberId
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showToast(`Book issued successfully! Due date: ${data.dueDate}`, 'success');
+                } else {
+                    showToast(data.error || 'Issue failed', 'error');
+                }
+            } catch (error) {
+                showToast('Network error during book issue', 'error');
+            }
+        }
+
+        async function returnBook() {
+            const bookId = document.getElementById('returnBookId').value;
+            const memberId = document.getElementById('returnMemberId').value;
+
+            if (!bookId.trim() || !memberId.trim()) {
+                showToast('Please enter both book ID and member ID', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/transactions/return', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        bookId: bookId,
+                        memberId: memberId
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    currentFineAmount = data.fineAmount || 0;
+                    if (currentFineAmount > 0) {
+                        showToast(`Book returned! Fine of ₹${currentFineAmount.toFixed(2)} for overdue days.`, 'warning');
+                        document.getElementById('finePaymentTransactionId').value = data.transactionId || '';
+                    } else {
+                        showToast('Book returned successfully! No fine applicable.', 'success');
+                    }
+                } else {
+                    showToast(data.error || 'Return failed', 'error');
+                }
+            } catch (error) {
+                showToast('Network error during book return', 'error');
+            }
+        }
+
+        // Helper functions
+        function clearSignUpForm() {
+            document.getElementById('signupFirstName').value = '';
+            document.getElementById('signupLastName').value = '';
+            document.getElementById('signupEmail').value = '';
+            document.getElementById('signupContact').value = '';
+            document.getElementById('signupAddress').value = '';
+            document.getElementById('signupAadhar').value = '';
+            document.getElementById('signupPassword').value = '';
+            document.getElementById('signupConfirmPassword').value = '';
+            document.getElementById('signupTerms').checked = false;
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function () {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('input[type="date"]').forEach(input => {
+                input.value = today;
+            });
+        });
+    </script>
+</body>
+
+</html>
